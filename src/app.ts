@@ -1,0 +1,39 @@
+import express, { Application, Request, Response } from "express";
+import { prisma } from "./app/lib/prisma";
+
+import { indexRoutes } from "./app/routes";
+
+
+
+
+const app:Application=express();
+
+
+app.use(express.urlencoded({extended:true}));
+app.use(express.json());
+
+app.use("/api/v1",indexRoutes)
+app.get('/', async (req: Request, res: Response) => {
+    try {
+     
+        const newSpeciality = await prisma.speciality.create({
+            data: {
+                title: 'Cardiology',
+            }
+        });
+
+       
+        res.status(200).json({
+            success: true,
+            message: "Cardiology added successfully via GET method!",
+            data: newSpeciality
+        });
+    } catch (error: any) {
+        res.status(500).json({
+            success: false,
+            message: "Something went wrong or Data already exists",
+            error: error.message
+        });
+    }
+});
+export default app;
