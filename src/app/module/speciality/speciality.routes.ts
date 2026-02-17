@@ -6,7 +6,8 @@ const router=Router();
 
 router.post("/",specialityController.createSpeciality)
 router.get("/",specialityController.getAllSpecialities)
-router.delete("/",specialityController.deleteSpeciality)
+router.delete("/:id",specialityController.deleteSpeciality)
+router.patch("/:id",specialityController.updateSpeciality)
 
 export const specialityRoutes=router;
 
