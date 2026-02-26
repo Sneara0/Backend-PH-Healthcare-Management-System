@@ -26,3 +26,11 @@ export const UsersStatus = {
 } as const
 
 export type UsersStatus = (typeof UsersStatus)[keyof typeof UsersStatus]
+
+
+export const Gender = {
+  MALE: 'MALE',
+  FEMALE: 'FEMALE'
+} as const
+
+export type Gender = (typeof Gender)[keyof typeof Gender]

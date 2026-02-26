@@ -2,6 +2,8 @@ import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { prisma } from "./prisma";
 import { Role, UsersStatus } from "../../generated/prisma/enums";
+import ms, { StringValue } from "ms";
+import { envVars } from "../../config/env";
 
 
 
@@ -45,12 +47,32 @@ export const auth = betterAuth({
 
         }
     },
-   trustedOrigins:[process.env.BETTER_AUTH_URL || "http://localhost:5000"],
 
-   advanced:{
-    disableCSRFCheck:true,
 
-   }
+
+
+
+sesssion:{
+ expiresIn: 60*60*60*24,
+ updateAge: 60*60*60*24,
+
+
+ cookieCache:{
+    enabled:true,
+    maxAge: 60*60*60*24,
+ }
+}
+
+
+
+
+
+    //    trustedOrigins:[process.env.BETTER_AUTH_URL || "http://localhost:5000"],
+
+//    advanced:{
+//     disableCSRFCheck:true,
+
+//    }
 
    
 

@@ -3,17 +3,23 @@ import { Role, UsersStatus } from "../../../generated/prisma/client";
 import { auth } from "../../lib/auth";// Ensure you have your prisma client imported
 import { prisma } from "../../lib/prisma";
 
+import status from "http-status";
+import AppError from "../../errorHelpers/AppError";
+import { tokenUtils } from "../../utils/token";
+import { is } from "zod/locales";
+
 interface IRegisterPatientPayload {
     name: string;
     email: string;
     password: string;
+   
 }
 
 const registerPatient = async (payload: IRegisterPatientPayload) => {
     const { name, email, password } = payload;
 
     
-    const authResponse = await auth.api.signUpEmail({
+    const data = await auth.api.signUpEmail({
         body: {
             name,
             email,
@@ -22,37 +28,75 @@ const registerPatient = async (payload: IRegisterPatientPayload) => {
         }
     });
 
-    if (!authResponse.user) {
-        throw new Error("Failed to register user account");
-    }
+    if (!data.user) {
+        // throw new Error("Failed to register user account");
+        throw new AppError(status.INTERNAL_SERVER_ERROR, "Failed to register user account")
 
-    try {
-       
-        const result = await prisma.$transaction(async (tx) => {
+    }
+try{
+
+    const patient =await prisma.$transaction(async(tx)=>{
+    const patientTx=await tx.patient.create({
+        data:{
+            userId:data.user.id,
+            name:payload.name,
+            email:payload.email,
           
-            const updatedUser = await tx.user.update({
-                where: { id: authResponse.user.id },
-                data: { role: Role.PATIENT }
-            });
+        }
+        
+    })
+    return patientTx
+})
 
-            
-            const patientProfile = await tx.patient.create({
-                data: {
-                    userId: updatedUser.id,
-                   
-                }
-            });
 
-            return { user: updatedUser, patient: patientProfile };
-        });
 
-        return result;
-    } catch (error) {
-        // Log error and handle cleanup if necessary
-        console.error("Transaction failed:", error);
-        throw new Error("User created but patient profile setup failed.");
+ const accessToken=tokenUtils.getAccessToken({
+        userId:data.user.id,
+        role:data.user.role,
+        name:data.user.name,
+        email:data.user.email,
+        status:data.user.status,
+        isDeleted:data.user.isDeleted,
+        emailVerified:data.user.emailVerified
+
+    })
+
+
+
+    const refreshToken=tokenUtils.getRefreshToken({
+        userId:data.user.id,
+        role:data.user.role,    
+        name:data.user.name,
+        email:data.user.email,
+        status:data.user.status,
+        isDeleted:data.user.isDeleted,
+        emailVerified:data.user.emailVerified   })
+
+return{
+    ...data,
+    accessToken,
+    refreshToken,
+    patient
+}
+
+}catch(error){
+    console.log("Transaction error:",error);
+  await prisma.user.delete({
+    where:{
+        id:data.user.id
     }
-};
+  })
+
+
+
+    throw error
+
+}
+
+
+
+
+}
 
 interface ILoginUserPayload{
     email:string,
@@ -69,18 +113,40 @@ const loginUser= async(payload:ILoginUserPayload)=>{
     }
     })
     if (data.user.status === UsersStatus.BLOCKED){
-        throw new Error("User is blocked")
+        throw new AppError( status.FORBIDDEN,"User is blocked")
     }
     if(data.user.isDeleted || data.user.status === UsersStatus.DELETED){
-        throw new Error("User is deleted");
+        throw new AppError(status.NOT_FOUND,"User is deleted");
 
     }
 
-    return data
-    
-    
-    
-   
+    const accessToken=tokenUtils.getAccessToken({
+        userId:data.user.id,
+        role:data.user.role,
+        name:data.user.name,
+        email:data.user.email,
+        status:data.user.status,
+        isDeleted:data.user.isDeleted,
+        emailVerified:data.user.emailVerified
+
+    })
+
+
+
+    const refreshToken=tokenUtils.getRefreshToken({
+        userId:data.user.id,
+        role:data.user.role,    
+        name:data.user.name,
+        email:data.user.email,
+        status:data.user.status,
+        isDeleted:data.user.isDeleted,
+        emailVerified:data.user.emailVerified   })
+
+    return {
+        ...data,
+        accessToken,
+        refreshToken    
+    }
 }
 
 
