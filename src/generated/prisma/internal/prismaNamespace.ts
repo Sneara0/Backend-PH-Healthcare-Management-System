@@ -1897,6 +1897,7 @@ export const PaymentScalarFieldEnum = {
   transactionId: 'transactionId',
   stripeEventId: 'stripeEventId',
   status: 'status',
+  invoiceUrl: 'invoiceUrl',
   paymentGatewayData: 'paymentGatewayData',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
@@ -2104,16 +2105,16 @@ export type ListEnumRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaM
 
 
 /**
- * Reference to a field of type 'UsersStatus'
+ * Reference to a field of type 'UserStatus'
  */
-export type EnumUsersStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'UsersStatus'>
+export type EnumUserStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'UserStatus'>
     
 
 
 /**
- * Reference to a field of type 'UsersStatus[]'
+ * Reference to a field of type 'UserStatus[]'
  */
-export type ListEnumUsersStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'UsersStatus[]'>
+export type ListEnumUserStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'UserStatus[]'>
     
 
 

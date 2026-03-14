@@ -1,12 +1,13 @@
 model Payment {
-  id                 String        @id @default(uuid(7))
+  id                 String         @id @default(uuid(7))
   amount             Float
-  transactionId      String        @unique @db.Uuid()
-  stripeEventId      String?       @unique
-  status             PaymentStatus @default(UNPAID)
+  transactionId      String         @unique @db.Uuid()
+  stripeEventId      String?        @unique
+  status             PaymentStatus  @default(UNPAID)
+  invoiceUrl         String?        // <-- এই নতুন লাইনটি যোগ করুন
   paymentGatewayData Json?
-  createdAt          DateTime      @default(now())
-  updatedAt          DateTime      @updatedAt
+  createdAt          DateTime       @default(now())
+  updatedAt          DateTime       @updatedAt
 
   appointmentId String      @unique
   appointment   Appointment @relation(fields: [appointmentId], references: [id], onDelete: Cascade)

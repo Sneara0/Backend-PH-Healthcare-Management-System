@@ -1,43 +1,51 @@
 
-import { Speciality } from "../../../generated/prisma/client"
-import { prisma } from "../../lib/prisma"
+import { Speciality } from "../../../generated/prisma/client";
+import { prisma } from "../../lib/prisma";
 
 
 const createSpeciality = async (payload: Speciality): Promise<Speciality> => {
+
+    const isExist = await prisma.speciality.findUnique({
+        where: {
+            title: payload.title,
+        },
+    });
+
+    if (isExist) {
+
+        throw new Error("This speciality title already exists!");
+    }
+
+   
     const speciality = await prisma.speciality.create({
-        data: payload
-    })
-    return speciality
-}
+        data: payload,
+    });
+    return speciality;
+};
 
-
-
-
-const getAllSpecialities = async () => {
+const getAllSpecialities = async (): Promise<Speciality[]> => {
     const specialities = await prisma.speciality.findMany();
     return specialities;
-}
+};
 
-
-const updateSpeciality = async (id: string, payload: Partial<Speciality>) => {
+const updateSpeciality = async (id: string, payload: Partial<Speciality>): Promise<Speciality> => {
     const speciality = await prisma.speciality.update({
         where: { id },
-        data: payload 
-    })
-    return speciality
-}
+        data: payload,
+    });
+    return speciality;
+};
 
-
-const deleteSpeciality = async (id: string) => {
+const deleteSpeciality = async (id: string): Promise<Speciality> => {
     const speciality = await prisma.speciality.delete({
-        where: { id }
-    })
-    return speciality
-}
+        where: { id },
+    });
+    return speciality;
+};
 
 export const specialityService = {
     createSpeciality,
     getAllSpecialities,
     deleteSpeciality,
-    updateSpeciality
-}
+    updateSpeciality,
+};

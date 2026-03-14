@@ -216,11 +216,11 @@ export type EnumRoleFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumRoleFilter<$PrismaModel> | $Enums.Role
 }
 
-export type EnumUsersStatusFilter<$PrismaModel = never> = {
-  equals?: $Enums.UsersStatus | Prisma.EnumUsersStatusFieldRefInput<$PrismaModel>
-  in?: $Enums.UsersStatus[] | Prisma.ListEnumUsersStatusFieldRefInput<$PrismaModel>
-  notIn?: $Enums.UsersStatus[] | Prisma.ListEnumUsersStatusFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumUsersStatusFilter<$PrismaModel> | $Enums.UsersStatus
+export type EnumUserStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.UserStatus | Prisma.EnumUserStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.UserStatus[] | Prisma.ListEnumUserStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.UserStatus[] | Prisma.ListEnumUserStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumUserStatusFilter<$PrismaModel> | $Enums.UserStatus
 }
 
 export type EnumRoleWithAggregatesFilter<$PrismaModel = never> = {
@@ -233,14 +233,14 @@ export type EnumRoleWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumRoleFilter<$PrismaModel>
 }
 
-export type EnumUsersStatusWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.UsersStatus | Prisma.EnumUsersStatusFieldRefInput<$PrismaModel>
-  in?: $Enums.UsersStatus[] | Prisma.ListEnumUsersStatusFieldRefInput<$PrismaModel>
-  notIn?: $Enums.UsersStatus[] | Prisma.ListEnumUsersStatusFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumUsersStatusWithAggregatesFilter<$PrismaModel> | $Enums.UsersStatus
+export type EnumUserStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.UserStatus | Prisma.EnumUserStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.UserStatus[] | Prisma.ListEnumUserStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.UserStatus[] | Prisma.ListEnumUserStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumUserStatusWithAggregatesFilter<$PrismaModel> | $Enums.UserStatus
   _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumUsersStatusFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumUsersStatusFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumUserStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumUserStatusFilter<$PrismaModel>
 }
 
 export type IntFilter<$PrismaModel = never> = {
@@ -595,11 +595,11 @@ export type NestedEnumRoleFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumRoleFilter<$PrismaModel> | $Enums.Role
 }
 
-export type NestedEnumUsersStatusFilter<$PrismaModel = never> = {
-  equals?: $Enums.UsersStatus | Prisma.EnumUsersStatusFieldRefInput<$PrismaModel>
-  in?: $Enums.UsersStatus[] | Prisma.ListEnumUsersStatusFieldRefInput<$PrismaModel>
-  notIn?: $Enums.UsersStatus[] | Prisma.ListEnumUsersStatusFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumUsersStatusFilter<$PrismaModel> | $Enums.UsersStatus
+export type NestedEnumUserStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.UserStatus | Prisma.EnumUserStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.UserStatus[] | Prisma.ListEnumUserStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.UserStatus[] | Prisma.ListEnumUserStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumUserStatusFilter<$PrismaModel> | $Enums.UserStatus
 }
 
 export type NestedEnumRoleWithAggregatesFilter<$PrismaModel = never> = {
@@ -612,14 +612,14 @@ export type NestedEnumRoleWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumRoleFilter<$PrismaModel>
 }
 
-export type NestedEnumUsersStatusWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.UsersStatus | Prisma.EnumUsersStatusFieldRefInput<$PrismaModel>
-  in?: $Enums.UsersStatus[] | Prisma.ListEnumUsersStatusFieldRefInput<$PrismaModel>
-  notIn?: $Enums.UsersStatus[] | Prisma.ListEnumUsersStatusFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumUsersStatusWithAggregatesFilter<$PrismaModel> | $Enums.UsersStatus
+export type NestedEnumUserStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.UserStatus | Prisma.EnumUserStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.UserStatus[] | Prisma.ListEnumUserStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.UserStatus[] | Prisma.ListEnumUserStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumUserStatusWithAggregatesFilter<$PrismaModel> | $Enums.UserStatus
   _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumUsersStatusFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumUsersStatusFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumUserStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumUserStatusFilter<$PrismaModel>
 }
 
 export type NestedEnumGenderFilter<$PrismaModel = never> = {

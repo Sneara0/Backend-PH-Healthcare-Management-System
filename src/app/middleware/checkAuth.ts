@@ -85,7 +85,7 @@ export const checkAuth = (...authRoles: Role[]) => async (req: Request, res: Res
     }
 
     const verifiedToken = jwtUtils.verifyToken(accessToken, envVars.ACCESS_TOKEN_SECRET);
-    if (!verifiedToken.success) {
+    if (!verifiedToken || !verifiedToken.success) {
       throw new AppError(status.UNAUTHORIZED, 'Invalid access token.');
     }
 

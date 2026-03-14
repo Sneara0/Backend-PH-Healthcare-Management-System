@@ -9,15 +9,6 @@
 * 🟢 You can import this file directly.
 */
 
-export const UsersStatus = {
-  ACTIVE: 'ACTIVE',
-  INACTIVE: 'INACTIVE',
-  SUSPENDED: 'SUSPENDED'
-} as const
-
-export type UsersStatus = (typeof UsersStatus)[keyof typeof UsersStatus]
-
-
 export const Role = {
   SUPER_ADMIN: 'SUPER_ADMIN',
   ADMIN: 'ADMIN',
